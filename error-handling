@@ -1,0 +1,23 @@
+class IssueViewModel(
+    private val savedStateHandle: SavedStateHandle,
+    private val repository: IssueRepository
+) : ViewModel() {
+
+    val title = savedStateHandle.getStateFlow("title", "")
+    val description =
+        savedStateHandle.getStateFlow("description", "")
+
+    fun updateTitle(value: String) {
+        savedStateHandle["title"] = value
+    }
+
+    fun updateDescription(value: String) {
+        savedStateHandle["description"] = value
+    }
+
+    fun submitIssue(issue: Issue) {
+        viewModelScope.launch {
+            repository.createIssue(issue)
+        }
+    }
+}
